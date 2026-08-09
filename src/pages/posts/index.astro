@@ -1,0 +1,40 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { formatDate } from "../../lib/content";
+
+const posts = (await getCollection("posts")).sort(
+  (a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf(),
+);
+---
+
+<BaseLayout title="文章" description="ABen 的技术与产品文章。">
+  <header class="shell page-hero">
+    <div class="page-heading">
+      <h1>文章</h1>
+      <p>从具体问题出发，记录开发、产品和判断。</p>
+    </div>
+    <img class="chalk-illustration" src="/illustrations/writing.png" alt="笔记本与铅笔插画" width="456" height="456" />
+  </header>
+
+  <section class="shell archive" aria-label="文章列表">
+    {posts.length > 0 ? (
+      <div class="post-list">
+        {posts.map((post) => (
+          <a class="post-link" href={`/posts/${post.id}`}>
+            <time datetime={post.data.publishedAt.toISOString()}>{formatDate(post.data.publishedAt)}</time>
+            <h2>{post.data.title}</h2>
+            <span class="category">{post.data.category}</span>
+          </a>
+        ))}
+      </div>
+    ) : (
+      <div class="writing-empty">
+        <div>
+          <h2>这里还没有文章</h2>
+          <p>新文章提交到发布分支后会自动出现在此处。</p>
+        </div>
+      </div>
+    )}
+  </section>
+</BaseLayout>

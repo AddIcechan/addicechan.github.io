@@ -1,0 +1,3 @@
+# Split "App" from "Work"
+
+Privacy Policy and Terms of Use were initially modeled as scoped to a Work (a published app shown on the homepage). This broke when Ciao needed a public privacy-policy URL for App Store submission before it has shipped — an unpublished app had no slug namespace to hang legal docs on. We split the concept: **App** is anything built, published or not, and owns its legal docs; **Work** is the narrower, publish-gated subset of Apps that appear in the homepage's Works section. An App can have live `/privacy` and `/terms` pages long before (or even if it never) becomes a Work.

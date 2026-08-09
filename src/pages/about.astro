@@ -1,0 +1,46 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="关于我" description="认识独立开发者 ABen，以及这个网站记录的作品与思考。">
+  <section class="shell about-hero">
+    <div class="about-intro">
+      <h1>你好，我是 ABen。</h1>
+      <p>我独立设计与开发应用，也记录产品思考和解决问题的过程。</p>
+      <a class="button" href="/#works">查看作品</a>
+    </div>
+    <figure class="about-visual">
+      <img class="chalk-illustration" src="/illustrations/ideas.png" alt="灵感与思考插画" width="456" height="456" fetchpriority="high" />
+    </figure>
+  </section>
+
+  <section class="section">
+    <div class="shell about-story">
+      <div class="about-story-copy">
+        <h2>把想法做成可以使用的东西。</h2>
+        <p>我关注一个产品从问题、取舍到完成的全过程。这个网站收录已经发布的应用，也保存开发过程中值得反复查阅的笔记。</p>
+      </div>
+      <dl class="about-focus">
+        <div>
+          <dt>应用</dt>
+          <dd>从实际问题出发，完成设计、开发与发布。</dd>
+        </div>
+        <div>
+          <dt>写作</dt>
+          <dd>整理技术实践、产品判断和解决问题的方法。</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell about-contact">
+      <img class="chalk-illustration" src="/illustrations/writing.png" alt="笔记本与铅笔插画" width="456" height="456" loading="lazy" />
+      <div>
+        <h2>保持联系。</h2>
+        <p>如果你想聊应用、产品或开发，可以发邮件给我。</p>
+        <a class="button secondary" href="mailto:addice.ch@gmail.com">发送邮件</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

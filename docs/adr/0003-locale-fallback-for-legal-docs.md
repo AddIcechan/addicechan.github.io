@@ -1,0 +1,3 @@
+# Fall back to English for missing Chinese legal docs
+
+Privacy Policy and Terms of Use are bilingual, but requiring both locales before a page can build would risk blocking App Store / Play Store submissions on translation lag — the exact pressure that produced [ADR 0002](./0002-app-vs-work-split.md). We decided English is required per App, Chinese is optional: `/<app-slug>/privacy` and `/<app-slug>/terms` (English, unmarked) always build from the English body; `/<app-slug>/privacy/zh` and `/<app-slug>/terms/zh` serve the Chinese body if present, otherwise fall back to serving the English body rather than 404ing. The trade-off: a `/zh` URL can silently serve English content, which is surprising unless documented here.

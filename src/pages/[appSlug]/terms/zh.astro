@@ -1,0 +1,35 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import LegalDocument from "../../../layouts/LegalDocument.astro";
+
+export async function getStaticPaths() {
+  const [apps, documents] = await Promise.all([getCollection("apps"), getCollection("legal")]);
+
+  return apps.map((app) => {
+    const english = documents.find(
+      (item) => item.data.appSlug === app.data.slug && item.data.kind === "terms" && item.data.locale === "en",
+    );
+    if (!english) throw new Error(`Missing English Terms of Use for ${app.data.slug}`);
+    const chinese = documents.find(
+      (item) => item.data.appSlug === app.data.slug && item.data.kind === "terms" && item.data.locale === "zh",
+    );
+    return {
+      params: { appSlug: app.data.slug },
+      props: { app, document: chinese ?? english, isFallback: !chinese },
+    };
+  });
+}
+
+interface Props {
+  app: CollectionEntry<"apps">;
+  document: CollectionEntry<"legal">;
+  isFallback: boolean;
+}
+
+const { app, document, isFallback } = Astro.props;
+const { Content } = await render(document);
+---
+
+<LegalDocument appName={app.data.name} appSlug={app.data.slug} kind="terms" locale="zh" updatedAt={document.data.updatedAt} isFallback={isFallback}>
+  <Content />
+</LegalDocument>

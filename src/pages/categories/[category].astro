@@ -1,0 +1,51 @@
+---
+import { getCollection, type CollectionEntry } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { categorySlug, formatDate } from "../../lib/content";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("posts");
+  const categories = new Map<string, { name: string; posts: CollectionEntry<"posts">[] }>();
+
+  for (const post of posts) {
+    const slug = categorySlug(post.data.category);
+    const current = categories.get(slug) ?? { name: post.data.category, posts: [] };
+    current.posts.push(post);
+    categories.set(slug, current);
+  }
+
+  return [...categories].map(([slug, category]) => ({
+    params: { category: slug },
+    props: { name: category.name, posts: category.posts },
+  }));
+}
+
+interface Props {
+  name: string;
+  posts: CollectionEntry<"posts">[];
+}
+
+const { name, posts } = Astro.props;
+posts.sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf());
+---
+
+<BaseLayout title={name} description={`${name} 分类下的文章。`}>
+  <header class="shell page-hero">
+    <div class="page-heading">
+      <h1>{name}</h1>
+      <p>{posts.length} 篇文章</p>
+    </div>
+    <img class="chalk-illustration" src="/illustrations/writing.png" alt="笔记本与铅笔插画" width="456" height="456" />
+  </header>
+  <section class="shell archive" aria-label={`${name} 文章列表`}>
+    <div class="post-list">
+      {posts.map((post) => (
+        <a class="post-link" href={`/posts/${post.id}`}>
+          <time datetime={post.data.publishedAt.toISOString()}>{formatDate(post.data.publishedAt)}</time>
+          <h2>{post.data.title}</h2>
+          <span class="category">{post.data.category}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

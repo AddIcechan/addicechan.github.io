@@ -1,0 +1,46 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import { formatDate } from "../lib/content";
+
+interface Props {
+  appName: string;
+  appSlug: string;
+  kind: "privacy" | "terms";
+  locale: "en" | "zh";
+  updatedAt: Date;
+  isFallback?: boolean;
+}
+
+const { appName, appSlug, kind, locale, updatedAt, isFallback = false } = Astro.props;
+const isPrivacy = kind === "privacy";
+const title = isPrivacy ? "Privacy Policy" : "Terms of Use";
+const zhTitle = isPrivacy ? "隐私政策" : "使用条款";
+const basePath = `/${appSlug}/${kind}`;
+---
+
+<BaseLayout
+  title={`${appName} ${locale === "zh" ? zhTitle : title}`}
+  description={`${appName} ${title}`}
+  lang={locale === "zh" && !isFallback ? "zh-Hant" : "en"}
+>
+  <div class="shell legal-shell">
+    <aside class="legal-aside">
+      <img class="chalk-illustration" src="/illustrations/legal.png" alt="手写文件插画" width="456" height="456" />
+      <div class="language-switch" aria-label="Language">
+        <a href={basePath} aria-current={locale === "en" ? "page" : undefined}>English</a>
+        <a href={`${basePath}/zh`} aria-current={locale === "zh" ? "page" : undefined}>中文</a>
+      </div>
+    </aside>
+    <article class="prose legal-prose">
+      <p class="document-app">{appName}</p>
+      <h1>{locale === "zh" && !isFallback ? zhTitle : title}</h1>
+      {isFallback && (
+        <p class="fallback-note">中文版本尚未提供，以下显示英文内容。</p>
+      )}
+      <p class="updated-at">
+        {locale === "zh" ? "更新日期" : "Last updated"}: {formatDate(updatedAt, locale === "zh" ? "zh-TW" : "en-US")}
+      </p>
+      <slot />
+    </article>
+  </div>
+</BaseLayout>

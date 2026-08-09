@@ -1,0 +1,28 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import LegalDocument from "../../../layouts/LegalDocument.astro";
+
+export async function getStaticPaths() {
+  const [apps, documents] = await Promise.all([getCollection("apps"), getCollection("legal")]);
+
+  return apps.map((app) => {
+    const document = documents.find(
+      (item) => item.data.appSlug === app.data.slug && item.data.kind === "privacy" && item.data.locale === "en",
+    );
+    if (!document) throw new Error(`Missing English Privacy Policy for ${app.data.slug}`);
+    return { params: { appSlug: app.data.slug }, props: { app, document } };
+  });
+}
+
+interface Props {
+  app: CollectionEntry<"apps">;
+  document: CollectionEntry<"legal">;
+}
+
+const { app, document } = Astro.props;
+const { Content } = await render(document);
+---
+
+<LegalDocument appName={app.data.name} appSlug={app.data.slug} kind="privacy" locale="en" updatedAt={document.data.updatedAt}>
+  <Content />
+</LegalDocument>

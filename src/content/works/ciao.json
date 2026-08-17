@@ -1,0 +1,15 @@
+{
+  "appSlug": "ciao",
+  "name": "Ciao",
+  "summary": "旧照片清理工具，Ciao，既是你好，也是再见",
+  "platforms": ["app-store"],
+  "storeLinks": {
+    "app-store": "https://apps.apple.com/app/id6792682281"
+  },
+  "screenshots": [
+    "/screenshots/ciao/01.png",
+    "/screenshots/ciao/02.png",
+    "/screenshots/ciao/03.png",
+    "/screenshots/ciao/04.png"
+  ]
+}

@@ -288,11 +288,12 @@ img {
 }
 
 .work-image {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1 / 1;
   width: 100%;
-  object-fit: cover;
+  max-width: 320px;
+  object-fit: contain;
   border-radius: var(--radius);
-  background: var(--surface);
+  background: transparent;
 }
 
 .work-copy h3 {

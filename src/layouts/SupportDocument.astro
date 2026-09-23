@@ -1,0 +1,29 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+
+interface Props {
+  appName: string;
+  appSlug: string;
+  locale: "en" | "zh";
+}
+
+const { appName, appSlug, locale } = Astro.props;
+const basePath = `/${appSlug}/support`;
+const title = locale === "zh" ? `${appName} 技术支持` : `${appName} Support`;
+---
+
+<BaseLayout title={title} description={title} lang={locale === "zh" ? "zh-Hans" : "en"}>
+  <div class="shell legal-shell">
+    <aside class="legal-aside">
+      <img class="chalk-illustration" src="/illustrations/ideas.png" alt="" width="456" height="456" />
+      <div class="language-switch" aria-label="Language">
+        <a href={basePath} aria-current={locale === "en" ? "page" : undefined}>English</a>
+        <a href={`${basePath}/zh`} aria-current={locale === "zh" ? "page" : undefined}>简体中文</a>
+      </div>
+    </aside>
+    <article class="prose legal-prose">
+      <p class="document-app">{appName}</p>
+      <slot />
+    </article>
+  </div>
+</BaseLayout>
